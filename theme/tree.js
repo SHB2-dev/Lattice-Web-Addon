@@ -310,7 +310,9 @@ export function createTreeView(root, application, context, apiBase) {
     const world = svg('g');
     canvas.append(world);
     const message = el('div', 'lw-message');
-    const detail = el('aside', 'lw-detail');
+    // Not an <aside>: the default theme draws every aside as a grey window frame.
+    const detail = el('div', 'lw-detail');
+    detail.setAttribute('role', 'complementary');
     body.append(canvas, message, detail);
     overlay.append(header, legend, body);
     document.body.append(button, overlay);
@@ -319,7 +321,9 @@ export function createTreeView(root, application, context, apiBase) {
     let drag = null;
     canvas.addEventListener('pointerdown', (event) => {
         if (event.button !== 0) return;
-        drag = { x: event.clientX, y: event.clientY, cx: camera.x, cy: camera.y, moved: false };
+        // Read the node now: after setPointerCapture, pointerup is targeted at the canvas, not at the node.
+        const node = event.target.closest?.('[data-node]');
+        drag = { x: event.clientX, y: event.clientY, cx: camera.x, cy: camera.y, moved: false, node };
         canvas.setPointerCapture(event.pointerId);
     });
     canvas.addEventListener('pointermove', (event) => {
@@ -330,13 +334,16 @@ export function createTreeView(root, application, context, apiBase) {
         camera.y = drag.cy + dy;
         applyCamera();
     });
-    canvas.addEventListener('pointerup', (event) => {
-        const wasDrag = drag?.moved;
+    canvas.addEventListener('pointerup', () => {
+        if (!drag) return;
+        const { moved, node } = drag;
         drag = null;
-        if (wasDrag) return;
-        const target = event.target.closest?.('[data-node]');
-        selected = target ? target.getAttribute('data-node') : null;
+        if (moved) return;
+        selected = node ? node.getAttribute('data-node') : null;
         render();
+    });
+    canvas.addEventListener('pointercancel', () => {
+        drag = null;
     });
     canvas.addEventListener(
         'wheel',

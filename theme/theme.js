@@ -50,7 +50,50 @@ function addLanguageOption(root) {
             option.value = 'ja';
             select.append(option);
         }
-        option.textContent = '日本語';
+        setText(option, '日本語');
+    }
+}
+
+const THEME = {
+    name: 'Lattice Web',
+    author: 'shishen575_dev',
+    license: 'MIT',
+    url: 'https://github.com/SHB2-dev/Lattice-Web-Addon',
+    baseAuthor: 'kuba6000',
+    baseLicense: 'LGPL-3.0-or-later'
+};
+
+// Every write is guarded: an unchanged value written again is still a DOM change and would wake the observer.
+function setText(node, text) {
+    if (node.textContent !== text) node.textContent = text;
+}
+
+function replaceIn(node, from, to) {
+    if (node.textContent.includes(from)) node.textContent = node.textContent.replace(from, to);
+}
+
+/** The About view always describes the default theme; describe this one instead and credit the one it builds on. */
+function describeTheme(root) {
+    if (!location.hash.startsWith('#/about')) return;
+    for (const section of root.querySelectorAll('section')) {
+        const links = section.querySelectorAll(':scope > a');
+        const strong = section.querySelector(':scope > strong');
+        const lines = section.querySelectorAll(':scope > p:not(.lw-based-on)');
+        if (links.length !== 1 || !strong || lines.length !== 2 || section.querySelector('table')) continue;
+        setText(strong, THEME.name);
+        replaceIn(lines[0], THEME.baseAuthor, THEME.author);
+        replaceIn(lines[1], THEME.baseLicense, THEME.license);
+        if (links[0].href !== THEME.url) links[0].href = THEME.url;
+        let based = section.querySelector(':scope > p.lw-based-on');
+        if (!based) {
+            based = document.createElement('p');
+            based.className = 'lw-based-on';
+            section.insertBefore(based, links[0]);
+        }
+        // The app has already translated the author line, so it tells which language the page is in.
+        setText(based, lines[0].textContent.includes('作者')
+            ? `${THEME.baseAuthor} さんの標準テーマ（${THEME.baseLicense}）をもとにしています`
+            : `Based on the default theme by ${THEME.baseAuthor} (${THEME.baseLicense})`);
     }
 }
 
@@ -67,8 +110,12 @@ export default {
         };
         defaultTheme.mount(root, application, { ...context, i18n });
 
-        addLanguageOption(root);
-        const observer = new MutationObserver(() => addLanguageOption(root));
+        const update = () => {
+            addLanguageOption(root);
+            describeTheme(root);
+        };
+        update();
+        const observer = new MutationObserver(update);
         observer.observe(root, { childList: true, subtree: true });
         context.lifetime.onCleanup(() => observer.disconnect());
 

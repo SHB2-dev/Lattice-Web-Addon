@@ -24,6 +24,7 @@ repositories {
         url = 'https://modmaven.dev/'
         content { includeGroup 'appeng' }
     }
+    mavenCentral()
 }
 
 dependencies {
@@ -33,6 +34,8 @@ dependencies {
     // Compiled against the released jars that the bridge targets (see libs/).
     compileOnly files("libs/ae2webintegration-${ae2wi_version}.jar")
     compileOnly files("libs/ae2lattice-${lattice_version}.jar")
+    // Provided at run time by AE2 Web Integration, which bundles MixinExtras.
+    compileOnly 'io.github.llamalad7:mixinextras-common:0.4.1'
 }
 
 // Packs the web theme into the mod jar; the mod installs it into config/ae2webintegration/themes/ on start.
@@ -71,6 +74,7 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Title'  : project.name,
                 'Implementation-Version': project.jar.archiveVersion,
                 'Implementation-Vendor' : mod_authors,
+                'MixinConfigs'          : 'latticeweb.mixins.json',
         ])
     }
     finalizedBy 'reobfJar'

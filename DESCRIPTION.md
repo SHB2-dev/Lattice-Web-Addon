@@ -10,6 +10,8 @@ Shows Lattice's live crafting tree in the AE2 Web Integration browser UI, and ad
 - Click a step to see its machines, why they are stuck, and where they are.
 - Requests use AE2 Web Integration's own login and permissions: you only see networks you are allowed to open.
 - Adds **日本語 (Japanese)** to the web UI's language setting.
+- Posts a clickable link to the web UI in chat when you join a world.
+- Lets Lattice and AE2 Web Integration run together (without it, the game crashes when a crafting CPU loads).
 
 **Setup:** put the jar in `mods` next to the required mods. The web theme is copied to `config/ae2webintegration/themes/lattice-web.zip` on start. Choose **Lattice Web** under *Web settings → Choose a theme*, or set `default_theme = 'server:lattice-web'` in `config/ae2webintegration/config.toml`. On a server it is only needed server-side.
 
@@ -21,6 +23,8 @@ Lattice のクラフトツリーを AE2 Web Integration のブラウザ画面で
 - 工程をクリックすると、担当している機械・止まっている理由・座標が見られます。
 - AE2 Web Integration のログインと権限をそのまま使うので、見られるのは自分がアクセスできるネットワークだけです。
 - Web設定の言語で「日本語」を選べます（ブラウザが日本語なら最初から日本語）。
+- ワールドに入るとチャットにWeb画面のリンクが出ます。
+- Lattice と AE2 Web Integration を一緒に入れたときのクラッシュ（クラフトCPU読み込み時）を防ぎます。
 
 **使い方:** 前提MODと一緒に `mods` に入れて起動すると、テーマが自動で `config/ae2webintegration/themes/` に入ります。Web画面の「Web設定 → テーマを選ぶ」で「Lattice Web」を選ぶか、`config.toml` の `default_theme` を `server:lattice-web` にしてください。サーバーではサーバー側だけに入れれば動きます。
 

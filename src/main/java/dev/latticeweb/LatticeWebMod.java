@@ -27,6 +27,7 @@ public final class LatticeWebMod {
         ThemeInstaller.install();
         MinecraftForge.EVENT_BUS.addListener(this::onServerTick);
         MinecraftForge.EVENT_BUS.addListener(this::onServerStopped);
+        MinecraftForge.EVENT_BUS.addListener(WebLink::onLogin);
     }
 
     private void onServerTick(TickEvent.ServerTickEvent event) {
