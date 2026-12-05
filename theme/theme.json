@@ -1,0 +1,9 @@
+{
+    "id": "lattice-web",
+    "name": "Lattice Web（日本語・クラフトツリー）",
+    "version": "1.0.0",
+    "supportedModVersion": "1.2.x",
+    "views": ["home", "items", "cpus", "history", "plan", "tracking", "settings", "web-settings", "server-settings", "about"],
+    "entry": "theme.js",
+    "styles": ["tree.css"]
+}
