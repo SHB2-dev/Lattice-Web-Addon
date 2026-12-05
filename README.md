@@ -21,7 +21,7 @@ Minecraft Forge 1.20.1 · Requires **AE2**, **AE2 Web Integration 2.0.x** and **
    サーバー全体の既定にする場合は `config/ae2webintegration/config.toml` の `default_theme` を `server:lattice-web` にします。
 3. サーバーでは、サーバー側にだけ入れれば動きます（クライアント側は不要ですが、入れても問題ありません）。
 
-非公式のMODです。Lattice と AE2 Web Integration の作者には問い合わせないでください。
+非公式のMODです。Lattice と AE2 Web Integration の作者には問い合わせないでください。不具合は https://github.com/SHB2-dev/Lattice-Web-Addon/issues へ。
 
 ## English
 
@@ -38,7 +38,7 @@ Install it next to the three required mods. The theme is copied to `config/ae2we
 pick **Lattice Web** under **Web settings → Choose a theme**, or set `default_theme = 'server:lattice-web'`.
 On a server it is only needed server-side.
 
-This is not an official Lattice or AE2 Web Integration project; please report problems here, not to their authors.
+This is not an official Lattice or AE2 Web Integration project; please report problems at https://github.com/SHB2-dev/Lattice-Web-Addon/issues, not to their authors.
 
 ## Building
 

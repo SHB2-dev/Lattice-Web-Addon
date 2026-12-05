@@ -50,7 +50,7 @@ tasks.named('processResources', ProcessResources).configure {
             loader_version_range: loader_version_range, ae2_version_range: ae2_version_range,
             ae2wi_version_range: ae2wi_version_range, lattice_version_range: lattice_version_range,
             mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
-            mod_authors: mod_authors, mod_description: mod_description,
+            mod_authors: mod_authors, mod_description: mod_description, mod_url: mod_url, mod_issues: mod_issues,
     ]
     inputs.properties replaceProperties
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
